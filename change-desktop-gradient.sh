@@ -6,13 +6,9 @@
 # to rotate color gradients without opening the graphical backgrounds menu. It
 # would probably be easy to set up this script to run periodically, but I plan
 # to assign it to a keyboard shortcut just to run it whenever I feel like it.
-# This is tailored to my particular preference (black on top and some color on
-# the bottom), but the method of randomizing the bottom color serves as an
-# adequate demonstration of how it would be done for the top color as well.
 # The selection of colors here is from the bottom row of Cinnamon's background
 # menu's color picker (which is the darkest row).
-TOP_COLOR='#000000000000'
-BOTTOM_COLORS=(
+COLORS=(
 	'#1a1a5f5fb4b4'
 	'#2626a2a26969'
 	'#e5e5a5a50a0a'
@@ -21,18 +17,31 @@ BOTTOM_COLORS=(
 	'#616135358383'
 	'#636345452c2c'
 	'#9a9a99999696'
+	'#000000000000'
+)
+current_top_color=$(
+	gsettings get org.cinnamon.desktop.background primary-color \
+	| tr -d "'"  # It prints out with literal single quotes.
 )
 current_bottom_color=$(
 	gsettings get org.cinnamon.desktop.background secondary-color \
 	| tr -d "'"  # It prints out with literal single quotes.
 )
-# Efficiency be damned; I just want to guarantee a new color and this works.
-bottom_color=${BOTTOM_COLORS[$((${RANDOM} % ${#BOTTOM_COLORS[@]}))]}
-while [ ${bottom_color} == ${current_bottom_color} ]
+top_color=${COLORS[$((${RANDOM} % ${#COLORS[@]}))]}
+bottom_color=${COLORS[$((${RANDOM} % ${#COLORS[@]}))]}
+# Efficiency be damned; I just want to guarantee at least one new color and
+# this works. Yes, this will cause an infinite loop if the COLORS array has
+# only one color in it. Don't do that.
+while [[
+	${top_color} == ${current_top_color}
+	&& ${bottom_color} == ${current_bottom_color}
+	|| ${top_color} == ${bottom_color}
+]]
 do
-	bottom_color=${BOTTOM_COLORS[$((${RANDOM} % ${#BOTTOM_COLORS[@]}))]}
+	top_color=${COLORS[$((${RANDOM} % ${#COLORS[@]}))]}
+	bottom_color=${COLORS[$((${RANDOM} % ${#COLORS[@]}))]}
 done
 gsettings set org.cinnamon.desktop.background picture-options none
 gsettings set org.cinnamon.desktop.background color-shading-type vertical
-gsettings set org.cinnamon.desktop.background primary-color ${TOP_COLOR}
+gsettings set org.cinnamon.desktop.background primary-color ${top_color}
 gsettings set org.cinnamon.desktop.background secondary-color ${bottom_color}
