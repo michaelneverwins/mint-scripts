@@ -1,5 +1,5 @@
 > [!warning]
-> All of the scripts in this repository are either untested, or confirmed **not working**, on Linux Mint 27. They will be tested and fixed as needed eventually, maybe.
+> Only `toggle-panel-hide.sh` and `toggle-desktop-icons.sh` are working on Linux Mint 27;  `next-desktop-background.sh` and `change-desktop-gradient.sh` **do not work on Linux Mint 27** and need to be updated.
 
 # mint-scripts
 Simple scripts for personal use on Linux Mint Cinnamon Edition.
