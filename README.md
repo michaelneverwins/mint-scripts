@@ -1,3 +1,6 @@
+> [!warning]
+> All of the scripts in this repository are either untested, or confirmed **not working**, on Linux Mint 27. They will be tested and fixed as needed eventually, maybe.
+
 # mint-scripts
 Simple scripts for personal use on Linux Mint Cinnamon Edition.
 
